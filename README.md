@@ -59,8 +59,8 @@ Tumblr and WordPress, an opaque or numeric id for Blogger, VK, Odnoklassniki and
 urls, and the business slug for Yelp. It is returned as it was written, so casing is preserved.
 
 `id` holds only the identifying part, so a query string and a fragment are left off:
-`facebook.com/slackhq?lang=en` has an `id` of `slackhq`. The one exception is LinkedIn's
-`profile/view?id=` urls, where the id is what follows the `?` rather than what precedes it.
+`facebook.com/slackhq?lang=en` has an `id` of `slackhq`. Two platforms use a query parameter
+to identify the profile. LinkedIn's `profile/view` uses `id` and Google Scholar uses `user`.
 
 `url` keeps the protocol, subdomain, path, query string and fragment that were written, so you can
 always show or store the url as it was found. The only thing dropped is punctuation that closed the
@@ -146,6 +146,7 @@ also accept a country subdomain such as `au.linkedin.com` or `nl-nl.facebook.com
 | `flickr` | Flickr | `flickr.com/{people,photos,groups}/{id}` | yes |
 | `foursquare` | Foursquare | `foursquare.com/{id}`, `foursquare.com/user/{id}` | no |
 | `github` | GitHub | `github.com/{id}` | yes |
+| `googlescholar` | GoogleScholar | `scholar.google.com/citations?user={id}` | yes |
 | `gravatar` | Gravatar | `gravatar.com/{id}` | yes |
 | `instagram` | Instagram | `instagram.com/{id}` | yes |
 | `keybase` | Keybase | `keybase.io/{id}` | yes |
@@ -154,11 +155,15 @@ also accept a country subdomain such as `au.linkedin.com` or `nl-nl.facebook.com
 | `medium` | Medium | `medium.com/@{id}`, `medium.com/{id}` | no |
 | `myspace` | MySpace | `myspace.com/{id}` | yes |
 | `ok` | Odnoklassniki | `ok.ru/{id}`, `ok.ru/profile/{id}` | no |
+| `orcid` | ORCID | `orcid.org/{id}` | yes |
 | `pandora` | Pandora | `pandora.com/people/{id}` | yes |
 | `pinterest` | Pinterest | `pinterest.{tld}/{id}` | no |
 | `plancast` | Plancast | `plancast.com/{id}` | yes |
+| `protocolsio` | ProtocolsIO | `protocols.io/researchers/{id}` | yes |
+| `publons` | Publons | `publons.com/researcher/{id}`, `publons.com/researcher/{number}/{id}` | no |
 | `quora` | Quora | `quora.com/{id}`, `quora.com/profile/{id}` | no |
 | `reddit` | Reddit | `reddit.com/user/{id}` | yes |
+| `researchgate` | ResearchGate | `researchgate.net/profile/{id}` | yes |
 | `slideshare` | Slideshare | `slideshare.net/{id}` | yes |
 | `tumblr` | Tumblr | `{id}.tumblr.com` | yes |
 | `twitter` | Twitter | `twitter.com/{id}`, `x.com/{id}` | yes |
