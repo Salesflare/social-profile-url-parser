@@ -356,6 +356,50 @@ describe('url parser', () => {
         expect(result.length).to.equal(AMOUNT_OF_PROFILES);
     });
 
+    it('finds academic profiles and keeps the slug after a Publons researcher number', () => {
+
+        const result = SocialProfileUrlParser.parse(`
+            http://www.orcid.org/0000-0002-1234-567X
+            https://www.researchgate.net/profile/Example-Author?ref=home
+            https://protocols.io/researchers/example-author
+            https://publons.com/researcher/12345/example-author/
+        `);
+
+        expect(result.map(({ type, type_name, id, canonical_url }) => [type, type_name, id, canonical_url])).to.equal([
+            ['orcid', 'ORCID', '0000-0002-1234-567X', 'https://orcid.org/0000-0002-1234-567X'],
+            ['protocolsio', 'ProtocolsIO', 'example-author', 'https://protocols.io/researchers/example-author'],
+            ['publons', 'Publons', 'example-author', undefined],
+            ['researchgate', 'ResearchGate', 'Example-Author', 'https://researchgate.net/profile/Example-Author']
+        ]);
+    });
+
+    it('uses only the Google Scholar user parameter for identity', () => {
+
+        const result = SocialProfileUrlParser.parse(`
+            https://scholar.google.com/citations?user=Ab_1-2&hl=en
+            https://scholar.google.com/citations?hl=fr&user=Ab_1-2&sortby=pubdate
+        `);
+
+        expect(result).to.equal([{
+            type: 'googlescholar',
+            type_name: 'GoogleScholar',
+            id: 'Ab_1-2',
+            username: 'Ab_1-2',
+            url: 'https://scholar.google.com/citations?hl=fr&user=Ab_1-2&sortby=pubdate',
+            canonical_url: 'https://scholar.google.com/citations?user=Ab_1-2'
+        }]);
+    });
+
+    it('skips academic pages without a profile identifier', () => {
+
+        expect(SocialProfileUrlParser.parse(`
+            https://orcid.org/signin
+            https://scholar.google.com/citations?user=&hl=en
+            https://scholar.google.com/citations?hl=en#user=example
+            https://www.researchgate.net/publication/example
+        `)).to.equal([]);
+    });
+
     it('keeps query strings, fragments and sentence punctuation out of the id', () => {
 
         const testText = `
